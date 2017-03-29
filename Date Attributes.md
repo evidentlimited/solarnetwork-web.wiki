@@ -15,6 +15,8 @@ The date attributes can be used in a few ways, which are:
 * [Representative (positive)](#Representative) - defines the date value, allowing for specific dates and times such as the month or time of day.
 * [Rounding (zero)](#Rounding) - defines how the date is rounded.
 
+And see [use with period](#Use With Period)
+
 ### Relative (negative)
 
 Relative values is anything below zero which represents a date/time relative to the current date.
@@ -101,3 +103,27 @@ This would be the beginning of the hour yesterday (e.g. if it was 1:45pm 29 Marc
 * week
 * month
 * year
+
+## Use With Period
+
+The date and time attributes tend to go hand in hand with the [period attribute](Duration) since the combination will allow you to define specific ranges of time.
+
+For example you could define the last 6 months:
+
+```html
+<chart-line month="-6" period="6M"></chart-line>
+```
+
+Or to define last week:
+
+```html
+<chart-line week="-1" period="1w"></chart-line>
+```
+
+Or the first week of the year:
+
+```html
+<chart-line year="0" week="1" period="1w"></chart-line>
+```
+
+You can essentially specify any time period using the combination of date/time and period attributes.
