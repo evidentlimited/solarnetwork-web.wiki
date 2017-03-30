@@ -1,4 +1,4 @@
-# Date Attributes
+# Date/Time Attributes
 
 For a full list of the available attributes go [here](#Date/Time Attributes).
 
