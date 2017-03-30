@@ -2,10 +2,17 @@
 
 There are several attributes that can be used to modify how the data is loaded.
 
-[source](#source)
-[metric](#metric)
-[update](#update)
-[round](#round)
+General Attributes
+* [source](#source)
+* [metric](#metric)
+* [update](#update)
+* [round](#round)
+* [average](#average)
+
+[Chart Specific Attributes](#Chart Specific Attributes)
+* [width and height](#width and height)
+
+Also check out the [date/time attributes](Date Attributes)
 
 ## source
 
@@ -98,3 +105,11 @@ By default numbers are averaged, this can be changed to total by setting average
 ```html
 <data source="meter1,meter2" metric="watts" average="false"></data>
 ```
+
+# Chart Specific Attributes
+
+There are also chart specific attributes.
+
+## width and height
+
+

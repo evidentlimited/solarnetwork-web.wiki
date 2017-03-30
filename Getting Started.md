@@ -2,7 +2,7 @@
 First of all the script must be included in the page:
 
 ```html
-<script SAC="https://s3-ap-southeast-2.amazonaws.com/evident-solarnetwork-web/template/template-x.js" charset="utf-8"></script>
+<script src="https://s3-ap-southeast-2.amazonaws.com/evident-solarnetwork-web/template/template-x.js" charset="utf-8"></script>
 ```
 
 Then replace `template-x.js` with the version you wish to use e.g. `template-1.5.js`
