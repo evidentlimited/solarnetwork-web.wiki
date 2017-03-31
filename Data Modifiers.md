@@ -6,6 +6,7 @@ There are a few ways that data can be modified:
 * [adjust](#adjust) - simply adjust the value before displaying.
 * [modify](#modify) - define how the sources are combined.
 * [override](#override) - override the entire data handling process.
+* [iterate](#iterate) - for modifying each column in a chart.
 
 The operators:
 * + Addition
@@ -92,7 +93,7 @@ An example of what the query response will look like:
 
 The query response will be available as the `i` variable.
 
-The attribute is calculated as Javascript and would generally be a loop that can be validated or adjusted.
+The attribute is calculated as JavaScript and would generally be a loop that can be validated or adjusted.
 
 An example of adding up all of the numbers while checking if it is null:
 
@@ -100,8 +101,37 @@ An example of adding up all of the numbers while checking if it is null:
 <data source="meter" metric="watts" override="var x = 0; for(d in i){ if(i[d].watts != null) x += i[d].watts; } x"></data>
 ```
 
-Notice that variables can be defined, functions can be called, it is executing as Javascript on the web page.
+Notice that variables can be defined, functions can be called, it is executing as JavaScript on the web page.
 
 The important part is that the resulting value must be defined at the end of the statement, in this case `x` is defined as a variable and added to the end of the statement.
 
 The result is a for loop that will check if the data is there and add to x if it is, then return x as the value.
+
+# iterate
+
+Iterate is a way to modify all values in a chart, such as combine chart lines or create dynamic calculations.
+
+The iterate value will be an array meaning it needs to be enclosed in square brackets and be separated by commas.
+
+To represent the values 1, 2 and 3 in an array `[1, 2, 3]`.
+
+The source values can be accessed in the same way as [modify](#modify).
+
+To add multiple meter readings together:
+
+```html
+<chart-line source="meter1,meter2" metric="watts" iterate="[i[0] + i[1]]"></chart-line>
+```
+
+In this case meter1 is `i[0]` and meter2 is `i[1]` this will result in all columns of the line chart calculating `meter1 + meter1`.
+
+An example of showing the meters and the difference between the meters would be:
+
+```html
+<chart-line source="meter1,meter2" label="meter1,meter2,difference" metric="watts" iterate="[i[0], i[1], i[1] - i[2]]"></chart-line>
+```
+
+This would show the meter1 and meter2 lines as normal and creates a third line displaying `meter2 - meter1`.
+
+Notice the label tag can be used to give the lines a name.
+

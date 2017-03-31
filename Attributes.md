@@ -112,4 +112,146 @@ There are also chart specific attributes.
 
 ## width and height
 
+Specifies the dimensions of the chart.
+
+```html
+<chart-line width="800" height="300"></chart-line>
+```
+
+## label
+
+The naming convention for sources, layout mimics sources and will replace the source ID when being displayed.
+
+```html
+<chart-line source="meter1,meter2" label="consumption,generation"></chart-line>
+```
+
+In this case meter1 will be consumption and meter2 will be generation.
+
+Use with iterate will represent the values defined in the iterate attribute.
+
+## stacked
+
+Can only be used with `chart-area` and `chart-bar`. It will stack the results on top of each other.
+
+```html
+<chart-area source="meter1,meter2" stacked></chart-area>
+```
+
+## unit
+
+Defines the unit of measurement to be displayed on the chart.
+
+```html
+<chart-bar unit="kW"></chart-bar>
+```
+
+## title
+
+Shows a title at the top of the chart, only supported by `chart-line`, `chart-area`, `chart-bar`.
+
+```html
+<chart-line title="Today's Energy Consumption"></chart-line>
+```
+
+## colors
+
+Defines the colours used for lines, bars or pie slices depending on the chart.
+
+The values represent the sources or the iterate values if defined.
+
+```html
+<chart-pie source="consumption,generation" colors="#d87e2f,#9de825"></chart-pie>
+```
+
+## min-y and max-y
+
+The minimum and maximum values on the y-axis, this will set the bottom and/or top of the chart to the value defined.
+
+For example if you have a percentage which is 0 to 100:
+
+```html
+<chart-line min-y="0" max-y="100"></chart-line>
+```
+
+## legend-position
+
+The position that the legend is displayed on the chart.
+
+Possible values:
+* right
+* left
+* top
+* bottom
+
+```html
+<chart-bar legend-position="top"></chart-bar>
+```
+
+## pie-hole
+
+Creates a doughnut chart instead of a pie chart with a specified hole size.
+
+The values can range from `0.0` to `1.0`.
+
+```html
+<chart-pie pie-hole="0.5"></chart-pie>
+```
+
+## background
+
+Change the background color.
+
+```html
+<chart-line background="none"></chart-line>
+<chart-line background="#000000"></chart-line>
+```
+
+## gridlines
+
+Change the color of the gridlines.
+
+```html
+<chart-line gridlines="#fff"></chart-line>
+```
+
+## color
+
+Change the color of the text on the chart.
+
+```html
+<chart-line color="#fff"></chart-line>
+```
+
+## time-format
+
+The format in which the time is displayed on the x-axis of the chart. Find out more [here](https://developers.google.com/chart/interactive/docs/datesandtimes).
+
+```html
+<chart-line time-format="MMM DD, YYYY"></chart-line>
+```
+
+## border-color
+
+The color of the border.
+
+```html
+<chart-line border-color="#fff"></chart-line>
+```
+
+## border-width
+
+The thickness of the border
+
+```html
+<chart-line border-width="2"></chart-line>
+```
+
+## chart-padding
+
+The padding in between the chart and outer elements.
+
+```html
+<chart-line chart-padding="10"></chart-line>
+```
 
